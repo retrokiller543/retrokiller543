@@ -6,18 +6,28 @@ I'm a developer from Sweden who mostly writes Rust. I like building the layer un
 
 ## 🌊 Upwell
 
-**[Upwell](https://github.com/upwell-rs/upwell)** is my main project: a Rust framework for building long-running daemons and network services from strongly typed components.
+**[Upwell](https://github.com/upwell-rs/upwell)** is my main project: an application framework for Rust, in the spirit of what Spring is for Java. You write typed components, and the framework wires them together and runs their lifecycle.
 
 > [!WARNING]
 > The published crates aren't updated for the move to the [upwell-rs](https://github.com/upwell-rs) organization yet. A new release is coming soon. Until then, treat the GitHub repositories as the source of truth.
 
 - **Compile-time dependency injection**: a missing provider fails `cargo check`, not production
-- **Protocol-agnostic core**: HTTP (on axum), a native RPC daemon, or both side by side
-- **Typed clients for free**: generated from the service definitions, including a WASM/TypeScript browser client
-- **Typed config** with live reload, plus WebSocket and STOMP pub/sub
+- **Scopes and lifecycle**: from app-wide singletons down to a single request
+- **Protocol-agnostic**: HTTP (on axum) and RPC sit on top of the same core
+- **Typed clients for free**: generated from your service definitions, including a WASM/TypeScript browser client
 - **You keep `main`**: the framework never takes over your entrypoint or runtime
 
-It's pre-1.0 and moving fast. [Read the docs →](https://upwell-docs-production.up.railway.app/)
+### Where it's heading: [1.0](https://github.com/upwell-rs/upwell/issues/515)
+
+1.0 ships the framework core only, meaning what a plugin can't provide. Everything else builds on top of it:
+
+- **A small core**: dependency injection, scopes, lifecycle and extension points
+- **Protocols in their own repositories**: HTTP with swappable backends, and RPC
+- **Config as a plugin**, built on aquifer
+- **Contract-first APIs**: define a [spec](https://github.com/upwell-rs/upwell/issues/217) once as a Rust trait, shared by server and client
+- **Several protocols in one app**, composed as a tuple like `(Http, Rpc)`
+
+[Read the docs →](https://upwell-docs-production.up.railway.app/)
 
 ### The ecosystem around it
 
